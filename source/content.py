@@ -226,7 +226,7 @@ def tube_facts(bore, wall):
 
 def tube_table():
     row = lambda b, w: "<tr><th scope=row>{:g}&nbsp;×&nbsp;{:g}</th><td>{:g}</td><td>{:.0f}</td><td>{:.1f}</td><td>{:.0f}</td></tr>".format(b, w, *tube_facts(b, w))
-    return f'<div class="tw"><table><caption>Silicone tubing sizes in millimetres, with calculated weight and volume</caption><thead><tr><th scope=col>Bore × wall</th><th scope=col>Outside diameter</th><th scope=col>Weight, grams per metre</th><th scope=col>Metres per kilogram</th><th scope=col>Volume, ml per metre</th></tr></thead><tbody>{"".join(row(*t) for t in TUBES)}</tbody></table></div>'
+    return f'<div class="tw"><table><caption>Silicone tubing sizes in millimetres, with calculated weight and volume</caption><thead><tr><th scope=col>Bore × wall</th><th scope=col>Outside diameter</th><th scope=col>Grams per metre</th><th scope=col>Metres per kg</th><th scope=col>Holds, ml per metre</th></tr></thead><tbody>{"".join(row(*t) for t in TUBES)}</tbody></table></div>'
 
 MATERIAL_TABLE = """<div class="tw"><table><caption>Silicone, EPDM and PTFE for clean process joints</caption>
 <thead><tr><th scope=col>What matters</th><th scope=col>Silicone</th><th scope=col>EPDM</th><th scope=col>PTFE</th></tr></thead><tbody>
@@ -320,8 +320,8 @@ GUIDES = [
 <h2>How do I compare prices per metre?</h2>
 <p>Compare the weight first. A 10 mm bore tube with a 3 mm wall uses about 60% more silicone than the same bore with a 2 mm wall, so the two should not cost the same. Divide each price per metre by the weight per metre and you compare like with like.</p>
 <p>Then check what else differs: platinum or peroxide cure, colour, hardness, the quantity in the order, and whether a test report is included. A low price for a tube without the report your auditor needs is not the cheaper tube.</p>
-<h2>What is the volume column for?</h2>
-<p>It tells you how much product stays in the line. Three metres of 6 mm bore tube holds about 85 ml. Use it to plan a flush, a dose or the first draw from a pump. The wall does not change it, only the bore does.</p>""",
+<h2>How much liquid stays in the tube?</h2>
+<p>The last column shows how much one metre holds. Three metres of 6 mm bore tube holds about 85 ml. Use it to plan a flush, a dose or the first draw from a pump. The wall does not change it, only the bore does.</p>""",
          faqs=[("How much does silicone tubing weigh per metre?", "It depends on the bore and wall. At a density of 1.15 g/cm³, a tube with an 8 mm bore and 2 mm wall weighs about 72 grams per metre, and a tube with a 10 mm bore and 3 mm wall weighs about 141 grams per metre."),
                ("How many metres of silicone tubing are in one kilogram?", "Divide 1,000 by the weight of one metre in grams. An 8 mm bore tube with a 2 mm wall weighs about 72 grams per metre, so one kilogram is about 14 metres."),
                ("What is the price of silicone tubing per metre in India?", "It depends on the size first, because a wider or thicker tube uses more silicone. Cure system, colour, quantity and test reports change it too. We quote each enquiry in writing. Send the bore, the wall, the total metres and the use."),
