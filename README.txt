@@ -58,6 +58,8 @@ CHANGE THE TEXT
 2. Run:  python source/build.py
 3. Run:  python source/check.py     It must say OK.
 4. Upload site/ again.
+To refresh the preview link after a change: commit, then run  python source/preview.py
+When the real site is live, switch the preview off in the GitHub repository settings, under Pages.
 The look lives in site/assets/style.css. The 3D gasket is site/assets/gasket3d.js;
 without it, or on a device with no 3D support, the page shows a flat drawing instead.
 To replace a photo, save the new one as .webp under the same name in
