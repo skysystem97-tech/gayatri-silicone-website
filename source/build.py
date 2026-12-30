@@ -103,7 +103,7 @@ def quote_form(product="", title="Ask for a quote", h="h2", steps=True):
     opts = "".join(f'<option value="{n}" data-slug="{s}"{" selected" if s == product else ""}>{n}</option>' for s, n in P_NAMES)
     return f"""<section class="quote" id="quote"><div class="wrap">
 <div><{h}>{title}</{h}><p>Send what you have. A photo with one measurement is enough to start, and we will ask for the rest.</p>
-<dl class="nap"><dt>Call</dt><dd><a href="tel:{TEL}">{PHONE}</a></dd><dt>WhatsApp</dt><dd>{wa(PHONE, dict(P_NAMES).get(product, ""))}</dd><dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd><dt>Visit</dt><dd>{ADDRESS}. <a href="{escape(MAP)}" rel="noopener">Open the map</a></dd></dl>{after}</div>
+<dl class="nap"><dt>Call</dt><dd><a href="tel:{TEL}">{PHONE}</a></dd><dt>WhatsApp</dt><dd>{wa(PHONE, dict(P_NAMES).get(product, ""))}</dd><dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd><dt>Visit</dt><dd>{ADDRESS}. <a href="{escape(MAP)}" rel="noopener">Open the map</a></dd><dt>Hours</dt><dd>{HOURS}</dd></dl>{after}</div>
 <form class="qf" action="https://formsubmit.co/{FORM_EMAIL}" method="POST" enctype="multipart/form-data">
 <p class="done" role="status" tabindex="-1" hidden>Your message has been sent. We will reply by phone or email with material, price and lead time.</p>
 <input type="hidden" name="_subject" value="Silicone enquiry from the website"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="{DOMAIN}/contact.html?sent=1">
@@ -125,7 +125,8 @@ def org_node():
             "telephone": PHONE, "email": EMAIL, "logo": f"{DOMAIN}/assets/img/logo.png", "image": f"{DOMAIN}/assets/img/white-silicone-bellows-packed.webp",
             "address": {"@type": "PostalAddress", "streetAddress": STREET, "addressLocality": CITY, "addressRegion": STATE, "postalCode": PIN, "addressCountry": "IN"},
             "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "telephone": PHONE, "email": EMAIL, "url": f"https://wa.me/{WHATSAPP}"},
-            "sameAs": PROFILES, "hasMap": MAP, "taxID": GST, "areaServed": {"@type": "Country", "name": "India"},
+            "sameAs": PROFILES, "hasMap": MAP, "taxID": GST,
+            "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": OPENS, "closes": CLOSES}, "areaServed": {"@type": "Country", "name": "India"},
             "hasCertification": {"@type": "Certification", "name": "ISO 9001 quality management system"},
             "knowsAbout": [p["name"] for p in PRODUCTS] + ["Custom silicone moulding"], "subjectOf": {"@id": DOMAIN + "/#website"}}
 
@@ -164,7 +165,7 @@ def page(slug, title, desc, main, crumbs=(), faqs=(), extra=(), kind="WebPage", 
 <footer class="ftr"><div class="wrap"><div><img src="assets/img/logo-light.webp" alt="" width="320" height="179" loading="lazy"><p>Gayatri Industries manufactures silicone and rubber components in {CITY}, {STATE}. Established 2004. ISO&nbsp;9001 certified.</p><p>For rubber mounts, buffers, oil seals and automobile parts, visit <a href="{MAIN}/">gayatriindustries.biz</a>.</p></div>
 <nav aria-label="Products"><h2>Products</h2>{"".join(f'<a href="{s}.html">{n}</a>' for s, n in P_NAMES)}</nav>
 <nav aria-label="Guides"><h2>Guides</h2>{"".join(f'<a href="{g["slug"]}.html">{g["h1"].split(":")[0]}</a>' for g in GUIDES)}</nav>
-<address><h2>Contact</h2>{ADDRESS}, India<br><a href="tel:{TEL}">{PHONE}</a><br>{wa("WhatsApp us", chat)}<br><a href="mailto:{EMAIL}">{EMAIL}</a><br><a href="mailto:{FORM_EMAIL}">{FORM_EMAIL}</a><br>GST {GST}</address>
+<address><h2>Contact</h2>{ADDRESS}, India<br>{HOURS}<br><a href="tel:{TEL}">{PHONE}</a><br>{wa("WhatsApp us", chat)}<br><a href="mailto:{EMAIL}">{EMAIL}</a><br><a href="mailto:{FORM_EMAIL}">{FORM_EMAIL}</a><br>GST {GST}</address>
 <p class="legal">© {UPDATED[:4]} Gayatri Industries. <a href="privacy.html">Privacy</a>. Product photos are for illustration. We confirm material, colour and size before production.</p></div></footer>
 {wa(WA_ICON + "WhatsApp", chat, "wa float")}
 <div class="bar"><a href="tel:{TEL}">Call</a>{wa(WA_ICON + "WhatsApp", chat, "wa")}<a class="btn" href="contact.html">Get a quote</a></div></body></html>"""
@@ -285,7 +286,7 @@ page("about", "About Gayatri Industries, ISO 9001 Silicone Manufacturer",
 <section class="shop"><figure>{img("white-bellows-flanged-ends", "Two white silicone bellows with flanged ends")}<figcaption>White bellows with flanged ends</figcaption></figure><div><h2>How we control quality</h2><p>Our quality controllers check raw material before it goes into production. We agree the compound, hardness and dimensions with you in writing. For a custom part, we make a sample and wait for your approval.</p><p>Gayatri Industries is ISO 9001 certified. The standard covers how we manage quality: what we record, how we deal with a fault and how we review it. Ask for the certificate with your quotation.</p></div></section>
 <section class="wrap two"><div><h2>What ISO 9001 does not tell you</h2><p>It does not certify a material for food or drug contact. That needs a test report for the compound itself. We would rather say so now than after your audit. <a href="food-pharma-silicone-documents.html">Read which documents to ask for</a>.</p></div>
 <div><h2>Who buys from us</h2><p>Our customers include SWECO, Schlumberger, Prama Instruments Pvt. Ltd., Shyam Industries, IIT Roorkee and IISc Bangalore.</p></div></section>
-<section class="wrap measure plain"><div><h2>Company details</h2><p>Other Indian companies trade under similar names. These details identify us.</p></div><dl><dt>Name</dt><dd>Gayatri Industries</dd><dt>Established</dt><dd>2004</dd><dt>Address</dt><dd>{ADDRESS}, India</dd><dt>GST number</dt><dd>{GST}</dd><dt>Phone</dt><dd><a href="tel:{TEL}">{PHONE}</a></dd><dt>Main website</dt><dd><a href="{MAIN}/">www.gayatriindustries.biz</a></dd></dl></section>{quote_form()}""",
+<section class="wrap measure plain"><div><h2>Company details</h2><p>Other Indian companies trade under similar names. These details identify us.</p></div><dl><dt>Name</dt><dd>Gayatri Industries</dd><dt>Established</dt><dd>2004</dd><dt>Address</dt><dd>{ADDRESS}, India</dd><dt>Opening hours</dt><dd>{HOURS}</dd><dt>GST number</dt><dd>{GST}</dd><dt>Phone</dt><dd><a href="tel:{TEL}">{PHONE}</a></dd><dt>Main website</dt><dd><a href="{MAIN}/">www.gayatriindustries.biz</a></dd></dl></section>{quote_form()}""",
      crumbs=[("about", "About")], kind="AboutPage")
 page("contact", "Order or Get a Quote, Vasai East | Gayatri Industries",
      f"Order silicone parts or ask for a price. WhatsApp or call {PHONE}, email a drawing, or send the form. Valiv, Vasai East {PIN}.",
@@ -306,6 +307,7 @@ line = lambda s: next(f"- [{t.split(' | ')[0]}]({url(s)}): {d_}" for x, t, d_, _
 
 - Address: {ADDRESS}, India
 - Phone and WhatsApp: {PHONE}
+- Opening hours: {HOURS}
 - Email: {EMAIL}
 - GST: {GST}
 - Main website (rubber mounts, buffers, seals, automobile parts): {MAIN}/

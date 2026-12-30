@@ -12,6 +12,7 @@ EMAIL, FORM_EMAIL = "gayatriindustries82@yahoo.com", "gayatriind1982@gmail.com"
 STREET = "Gala No. 5A, Arihant Industrial Estate, Dhumal Nagar, Valiv"
 CITY, STATE, PIN, GST = "Vasai East", "Maharashtra", "401208", "27AQVPP3929L1ZV"
 ADDRESS = f"{STREET}, {CITY}, {STATE} {PIN}"
+HOURS, OPENS, CLOSES = "Monday to Saturday, 10\u00a0am to 7\u00a0pm", "10:00", "19:00"
 WHATSAPP = "917498512982"  # country code and number, digits only
 PROFILES = ["https://www.exportersindia.com/gayatri-industries-mumbai/", "https://www.indiamart.com/gayatri-industries-vasai/"]
 MAP = "https://www.google.com/maps/search/?api=1&query=Gala+No.+5A,+Arihant+Industrial+Estate,+Dhumal+Nagar,+Valiv,+Vasai+East,+Maharashtra,+India"

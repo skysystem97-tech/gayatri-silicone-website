@@ -7,7 +7,7 @@ source/   The text and the script that builds the pages. Keep it, do not upload 
 
 PUT IT ONLINE (cPanel)
 0. In source/content.py set PUBLISHED and UPDATED to the launch date, check that
-   WHATSAPP is the number you answer, then build and check (see CHANGE THE TEXT).
+   WHATSAPP, PIN and HOURS are still right, then build and check (see CHANGE THE TEXT).
 1. In cPanel, open Domains and create the subdomain  silicone.gayatriindustries.biz
 2. Open File Manager and go to the folder cPanel made for that subdomain.
 3. Upload everything INSIDE site/ (not the folder itself). Turn on "Show hidden
@@ -22,7 +22,7 @@ PUT IT ONLINE (cPanel)
 GET FOUND (Google, AI answers, maps)
 No one can promise a position or a mention in ChatGPT. These steps matter most, in this order.
 1. Google Business Profile: list the business as a manufacturer, add the silicone products,
-   photos and opening hours, and link to the new site. Ask real customers for reviews.
+   photos and opening hours (Monday to Saturday, 10 am to 7 pm), and link to the new site. Ask real customers for reviews.
 2. Make the facts match everywhere. Name, address, PIN 401208, phone and year. On 30 December 2026
    IndiaMART said "established 2011" while ExportersIndia and your website said 2004.
 3. Google Search Console: add the subdomain and submit
@@ -49,7 +49,6 @@ TO SUPPLY, WHEN YOU HAVE IT
   tc-gaskets-moulded-sizes with Floot, the other 11 with AICreate. Four are your photos, retouched:
   silicone-tubing-coil, tc-gaskets-bulk, clear-glass-vessel-cap and white-silicone-bellows-packed.
 - Any test report for a silicone compound (21 CFR 177.2600, USP Class VI).
-- Opening hours. The PIN code 401208 comes from two public listings of your address, so confirm it.
 - The name and experience of the person who answers technical questions, for the guides.
 
 
